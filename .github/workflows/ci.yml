@@ -1,0 +1,42 @@
+name: Validasi Login CI
+
+# 1. Kapan robot ini menyala? Saat ada 'push' atau 'pull_request' ke branch 'main'
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 2. Pekerjaan apa yang harus dilakukan robot?
+jobs:
+  build-and-test:
+    # Sewa komputer Linux gratis dari GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      # Langkah A: Ambil kode program Anda dari repository GitHub
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      # Langkah B: Pasang Python versi 3.12 di komputer Linux tersebut
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # Langkah C: Install library penguji (pytest)
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      # Langkah D (Tahap BUILD): Cek sintaks Python & tes jalankan main.py
+      - name: Build / Check Application
+        run: |
+          python -m compileall src
+          python -m src.main
+
+      # Langkah E (Tahap TESTING): Jalankan semua soal ujian di folder tests/
+      - name: Run Testing
+        run: |
+          pytest tests/ -v
