@@ -5,12 +5,12 @@ from src.login import validasi_login, cek_kekuatan_password
 class TestValidasiLogin(unittest.TestCase):
     def test_login_berhasil(self):
         # Skenario 1: Username & password benar -> harus "Login berhasil"
-        self.assertEqual(validasi_login("mada", "Kuliah2026"), "Login berhasil")
+        self.assertEqual(validasi_login("Mada", "mada07810"), "Login berhasil")
 
     def test_login_password_salah(self):
         # Skenario 2: Password salah -> harus ditolak
         self.assertEqual(
-            validasi_login("mada", "salah123"),
+            validasi_login("Mada", "salah123"),
             "Login ditolak: password salah",
         )
 

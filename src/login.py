@@ -1,7 +1,7 @@
 # Daftar akun contoh (username: password)
 AKUN_TERDAFTAR = {
-    "admin": "Admin123",
-    "mada": "Kuliah2026",
+    "Admin": "Admin123",
+    "Mada": "mada07810",
 }
 
 
