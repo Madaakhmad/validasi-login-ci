@@ -24,4 +24,4 @@ def validasi_login(username: str, password: str) -> str:
     if AKUN_TERDAFTAR[username] != password:
         return "Login ditolak: password salah"
 
-    return "Login berhasil"
+    return "Login sukses"
